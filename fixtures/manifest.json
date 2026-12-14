@@ -1,0 +1,62 @@
+[
+  {
+    "id": "active",
+    "file": "active.html",
+    "expected": "AVAILABLE"
+  },
+  {
+    "id": "sold",
+    "file": "sold.html",
+    "expected": "SOLD"
+  },
+  {
+    "id": "ended",
+    "file": "ended.html",
+    "expected": "ENDED"
+  },
+  {
+    "id": "out_of_stock",
+    "file": "out_of_stock.html",
+    "expected": "OUT_OF_STOCK"
+  },
+  {
+    "id": "auction",
+    "file": "auction.html",
+    "expected": "AUCTION"
+  },
+  {
+    "id": "unknown",
+    "file": "unknown.html",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "conflict",
+    "file": "conflict.html",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "challenge",
+    "file": "challenge.html",
+    "expected": "ACCESS_DENIED"
+  },
+  {
+    "id": "login",
+    "file": "login.html",
+    "expected": "LOGIN_REQUIRED"
+  },
+  {
+    "id": "stale_button",
+    "file": "stale_button.html",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "missing_price",
+    "file": "missing_price.html",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "related_products",
+    "file": "related_products.html",
+    "expected": "UNKNOWN"
+  }
+]

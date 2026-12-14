@@ -1,0 +1,1019 @@
+{
+  "run_id": "2ff2df7a-73c1-4e47-ac67-e6ebde30b95c",
+  "version": "0.1.0",
+  "trigger": "startup",
+  "started_at": "2026-12-14T15:08:12.017+00:00",
+  "ended_at": "2026-12-14T15:08:12.221+00:00",
+  "status": "completed_with_skips",
+  "deployment": "local",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "live_enabled": false,
+    "live_allowed": false
+  },
+  "summary": {
+    "PASS": 16,
+    "SKIPPED": 8
+  },
+  "tests": [
+    {
+      "test": "E01_RUNTIME",
+      "mode": "local",
+      "duration_ms": 0.0,
+      "outcome": "PASS",
+      "python": "3.13.5",
+      "sqlite_writable": true
+    },
+    {
+      "test": "E02_HTTP_CLASSIFICATION",
+      "mode": "simulated",
+      "duration_ms": 2.9,
+      "outcome": "PASS",
+      "states": {
+        "200": "HTTP_OK",
+        "302": "REDIRECT",
+        "403": "ACCESS_DENIED",
+        "404": "NOT_FOUND",
+        "429": "RATE_LIMITED",
+        "503": "HTTP_ERROR"
+      },
+      "note": "Mock transport; no external requests."
+    },
+    {
+      "test": "E03_FIXTURE_ACTIVE",
+      "mode": "simulated",
+      "duration_ms": 1.7,
+      "outcome": "PASS",
+      "expected": "AVAILABLE",
+      "observed": "AVAILABLE",
+      "coverage_pct": 63.6,
+      "evidence": [
+        "VISIBLE_BUY_IT_NOW",
+        "JSONLD_AVAILABILITY:instock"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "AVAILABLE",
+          "quantity": null,
+          "purchase_type": "buy_it_now",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_BUY_IT_NOW",
+            "JSONLD_AVAILABILITY:instock"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 63.6
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_SOLD",
+      "mode": "simulated",
+      "duration_ms": 1.5,
+      "outcome": "PASS",
+      "expected": "SOLD",
+      "observed": "SOLD",
+      "coverage_pct": 54.5,
+      "evidence": [
+        "VISIBLE_SOLD",
+        "JSONLD_AVAILABILITY:soldout"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "SOLD",
+          "quantity": null,
+          "purchase_type": null,
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_SOLD",
+            "JSONLD_AVAILABILITY:soldout"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "availability.purchase_type",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 54.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_ENDED",
+      "mode": "simulated",
+      "duration_ms": 0.8,
+      "outcome": "PASS",
+      "expected": "ENDED",
+      "observed": "ENDED",
+      "coverage_pct": 54.5,
+      "evidence": [
+        "VISIBLE_ENDED"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "ENDED",
+          "quantity": null,
+          "purchase_type": null,
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_ENDED"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "availability.purchase_type",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 54.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_OUT_OF_STOCK",
+      "mode": "simulated",
+      "duration_ms": 2.0,
+      "outcome": "PASS",
+      "expected": "OUT_OF_STOCK",
+      "observed": "OUT_OF_STOCK",
+      "coverage_pct": 54.5,
+      "evidence": [
+        "JSONLD_AVAILABILITY:outofstock"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "OUT_OF_STOCK",
+          "quantity": null,
+          "purchase_type": null,
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "JSONLD_AVAILABILITY:outofstock"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "availability.purchase_type",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 54.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_AUCTION",
+      "mode": "simulated",
+      "duration_ms": 1.0,
+      "outcome": "PASS",
+      "expected": "AUCTION",
+      "observed": "AUCTION",
+      "coverage_pct": 63.6,
+      "evidence": [
+        "VISIBLE_BID"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "AUCTION",
+          "quantity": null,
+          "purchase_type": "auction",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_BID"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 63.6
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_UNKNOWN",
+      "mode": "simulated",
+      "duration_ms": 3.7,
+      "outcome": "PASS",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "coverage_pct": 45.5,
+      "evidence": [],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "UNKNOWN",
+          "quantity": null,
+          "purchase_type": null,
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "availability.status",
+            "availability.purchase_type",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 45.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_CONFLICT",
+      "mode": "simulated",
+      "duration_ms": 0.9,
+      "outcome": "PASS",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "coverage_pct": 54.5,
+      "evidence": [
+        "VISIBLE_BUY_IT_NOW",
+        "VISIBLE_ENDED",
+        "JSONLD_AVAILABILITY:instock",
+        "CONFLICTING_AVAILABILITY"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "UNKNOWN",
+          "quantity": null,
+          "purchase_type": "buy_it_now",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_BUY_IT_NOW",
+            "VISIBLE_ENDED",
+            "JSONLD_AVAILABILITY:instock",
+            "CONFLICTING_AVAILABILITY"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "availability.status",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 54.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_CHALLENGE",
+      "mode": "simulated",
+      "duration_ms": 3.2,
+      "outcome": "PASS",
+      "expected": "ACCESS_DENIED",
+      "observed": "ACCESS_DENIED",
+      "coverage_pct": 0.0,
+      "evidence": [
+        "CHALLENGE_TEXT",
+        "PRODUCT_NODE_COUNT:0"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": null,
+        "description": null,
+        "description_complete": null,
+        "images": [],
+        "price": {
+          "amount": null,
+          "currency": null
+        },
+        "availability": {
+          "status": "ACCESS_DENIED",
+          "quantity": null,
+          "purchase_type": null,
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 0,
+          "offer_nodes": 0,
+          "evidence": [
+            "CHALLENGE_TEXT",
+            "PRODUCT_NODE_COUNT:0"
+          ],
+          "provenance": {},
+          "missing_fields": [
+            "title",
+            "description",
+            "images",
+            "price.amount",
+            "price.currency",
+            "availability.status",
+            "availability.purchase_type",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 0.0
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_LOGIN",
+      "mode": "simulated",
+      "duration_ms": 0.8,
+      "outcome": "PASS",
+      "expected": "LOGIN_REQUIRED",
+      "observed": "LOGIN_REQUIRED",
+      "coverage_pct": 0.0,
+      "evidence": [
+        "LOGIN_TEXT",
+        "PRODUCT_NODE_COUNT:0"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": null,
+        "description": null,
+        "description_complete": null,
+        "images": [],
+        "price": {
+          "amount": null,
+          "currency": null
+        },
+        "availability": {
+          "status": "LOGIN_REQUIRED",
+          "quantity": null,
+          "purchase_type": null,
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 0,
+          "offer_nodes": 0,
+          "evidence": [
+            "LOGIN_TEXT",
+            "PRODUCT_NODE_COUNT:0"
+          ],
+          "provenance": {},
+          "missing_fields": [
+            "title",
+            "description",
+            "images",
+            "price.amount",
+            "price.currency",
+            "availability.status",
+            "availability.purchase_type",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 0.0
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_STALE_BUTTON",
+      "mode": "simulated",
+      "duration_ms": 1.1,
+      "outcome": "PASS",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "coverage_pct": 54.5,
+      "evidence": [
+        "VISIBLE_BUY_IT_NOW",
+        "JSONLD_AVAILABILITY:outofstock",
+        "CONFLICTING_AVAILABILITY"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "UNKNOWN",
+          "quantity": null,
+          "purchase_type": "buy_it_now",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_BUY_IT_NOW",
+            "JSONLD_AVAILABILITY:outofstock",
+            "CONFLICTING_AVAILABILITY"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "availability.status",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 54.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_MISSING_PRICE",
+      "mode": "simulated",
+      "duration_ms": 0.9,
+      "outcome": "PASS",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "coverage_pct": 45.5,
+      "evidence": [
+        "VISIBLE_BUY_IT_NOW",
+        "JSONLD_AVAILABILITY:instock"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": null,
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "UNKNOWN",
+          "quantity": null,
+          "purchase_type": "buy_it_now",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_BUY_IT_NOW",
+            "JSONLD_AVAILABILITY:instock"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "price.amount",
+            "availability.status",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 45.5
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E03_FIXTURE_RELATED_PRODUCTS",
+      "mode": "simulated",
+      "duration_ms": 0.7,
+      "outcome": "PASS",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "coverage_pct": 9.1,
+      "evidence": [
+        "VISIBLE_BUY_IT_NOW",
+        "PRODUCT_NODE_COUNT:2"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": null,
+        "description": null,
+        "description_complete": null,
+        "images": [],
+        "price": {
+          "amount": null,
+          "currency": null
+        },
+        "availability": {
+          "status": "UNKNOWN",
+          "quantity": null,
+          "purchase_type": "buy_it_now",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 2,
+          "offer_nodes": 0,
+          "evidence": [
+            "VISIBLE_BUY_IT_NOW",
+            "PRODUCT_NODE_COUNT:2"
+          ],
+          "provenance": {},
+          "missing_fields": [
+            "title",
+            "description",
+            "images",
+            "price.amount",
+            "price.currency",
+            "availability.status",
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 9.1
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E04_FIELD_EXTRACTION",
+      "mode": "simulated",
+      "duration_ms": 1.0,
+      "outcome": "PASS",
+      "coverage_pct": 63.6,
+      "missing_fields": [
+        "shipping.cost",
+        "shipping.eligible",
+        "availability.quantity",
+        "description_complete"
+      ],
+      "record": {
+        "listing_id": null,
+        "title": "Synthetic 1921 Silver Coin",
+        "description": "Synthetic fixture, not a real listing.",
+        "description_complete": null,
+        "images": [
+          "https://example.com/front.png",
+          "https://example.com/back.png"
+        ],
+        "price": {
+          "amount": "85.00",
+          "currency": "USD"
+        },
+        "availability": {
+          "status": "AVAILABLE",
+          "quantity": null,
+          "purchase_type": "buy_it_now",
+          "eligible_to_purchase": null
+        },
+        "shipping": {
+          "destination": "US-NY",
+          "cost": null,
+          "eligible": null,
+          "estimated_delivery": null
+        },
+        "numismatics": {
+          "year": null,
+          "country": null,
+          "material": null,
+          "grade": null,
+          "certification": null
+        },
+        "diagnostics": {
+          "jsonld_documents": 1,
+          "product_nodes": 1,
+          "offer_nodes": 1,
+          "evidence": [
+            "VISIBLE_BUY_IT_NOW",
+            "JSONLD_AVAILABILITY:instock"
+          ],
+          "provenance": {
+            "title": "jsonld.product.name",
+            "description": "jsonld.product.description",
+            "images": "jsonld.product.image",
+            "price.amount": "jsonld.offer.price",
+            "price.currency": "jsonld.offer.priceCurrency"
+          },
+          "missing_fields": [
+            "shipping.cost",
+            "shipping.eligible",
+            "availability.quantity",
+            "description_complete"
+          ],
+          "coverage_pct": 63.6
+        },
+        "simulated": true
+      }
+    },
+    {
+      "test": "E05_ORDER_STATE",
+      "mode": "simulated",
+      "duration_ms": 0.0,
+      "outcome": "PASS",
+      "cases": {
+        "confirmed": "CAPTURE_ELIGIBLE",
+        "rejected": "REVIEW_OR_RELEASE",
+        "unknown": "MANUAL_REVIEW_NO_RETRY"
+      },
+      "note": "Simulation of decisions only; no checkout or payment implementation."
+    },
+    {
+      "test": "E06_OUTBOUND_HTTPS",
+      "mode": "live-neutral",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "network_diagnostics_disabled"
+    },
+    {
+      "test": "E07_EBAY_DNS",
+      "mode": "dns-only",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "network_diagnostics_disabled"
+    },
+    {
+      "test": "E08_EBAY_HTTP",
+      "mode": "live-ebay",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "Requires express permission and configured listing IDs. No HTTP request sent to eBay."
+    },
+    {
+      "test": "E09_BROWSER_DOM",
+      "mode": "not-implemented",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "Browser runtime not included in v0.1; compare authorized saved rendered HTML through /api/inspect."
+    },
+    {
+      "test": "E10_AUTHENTICATED",
+      "mode": "not-implemented",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "No login or session credentials in this build."
+    },
+    {
+      "test": "E11_REAL_CHECKOUT",
+      "mode": "not-implemented",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "Real purchases deliberately disabled."
+    },
+    {
+      "test": "E12_EMAIL",
+      "mode": "not-implemented",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "Email adapter deferred; no real mailbox access."
+    },
+    {
+      "test": "E13_WORDPRESS",
+      "mode": "not-implemented",
+      "duration_ms": 0.0,
+      "outcome": "SKIPPED",
+      "reason": "WordPress/Stripe not connected in this lab."
+    }
+  ],
+  "duration_ms": 193.1,
+  "peak_process_rss_mb": 119.39
+}
